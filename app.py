@@ -118,7 +118,7 @@ texts = {
         "ask_button": "ചോദിക്കൂ",
         "voice_label": "🎤 അല്ലെങ്കിൽ സംസാരിച്ച് ചോദിക്കൂ",
         "voice_button": "സംസാരിച്ച് ചോദിക്കൂ",
-        "thinking": "ആലോചിക്കുന്നു... ദയവായി കാത്തിരിക്കൂ",
+        "thinking": "ആലോചിക്കുന്നു... ദయവായി കാത്തിരിക്കൂ",
         "empty": "ആദ്യം ഒരു ചോദ്യം എഴുതൂ.",
         "error": "എന്തോ തെറ്റ് സംഭവിച്ചു",
     },
@@ -175,33 +175,40 @@ if uploaded_file is not None:
     if st.button(t["explain"]):
         with st.spinner(t["reading"]):
             if old_image is not None:
-                compare_part = """
+                compare_part = f"""
 IMPORTANT: Two report images are given.
 The FIRST image is the NEW report. The SECOND image is the OLD report.
 Explain mainly the NEW report.
 Add one extra section after section 5, with the heading
-translated into the reply language, meaning:
+translated into {language}, meaning:
 6. Compared with your old report
 
 STRICT TABLE RULE FOR SECTION 6:
 You MUST give the comparison ONLY as a markdown table.
-Do NOT use bullet points in section 6. Do NOT write lines
-like old value, new value in sentences.
-The table must have exactly 4 columns, with the column
-headings translated into the reply language:
-Test name | Old value | New value | Better or worse or same
-Write the table exactly in this markdown format, with the
-separator line of dashes as the second line:
-| Test | Old | New | Result |
-| --- | --- | --- | --- |
-| Hemoglobin | 12.0 | 13.0 | Better |
+Do NOT use bullet points in section 6.
+The table must have exactly 4 columns.
+Write the table in markdown format, with a separator line
+of dashes as the second line.
 Compare every value that is present in both reports, one
 test in each row of the table.
-In the last column write only one short word or phrase in
-the reply language meaning Better, Worse, or Same, with
-an emoji: ✅ for better, ⚠️ for worse, ➖ for same.
-After the table, say in 2 or 3 lines if the person's
-health is improving or needs more care.
+
+STRICT TABLE LANGUAGE RULE:
+The reply language is {language}.
+Column headings MUST be written in {language} native script,
+meaning: Test name, Old value, New value, Result.
+The last column MUST be written in {language} native script.
+Never write the English words Better, Worse or Same in the
+table unless the reply language is English.
+For Tamil, write நல்லது for better, கவனம் for worse,
+and அப்படியே for same.
+For Telugu, Hindi and Malayalam, use the same meanings in
+that language's native script.
+Add an emoji after that word: ✅ for better, ⚠️ for worse,
+➖ for same.
+Only the test names like Hemoglobin and the numbers may
+stay in English.
+After the table, say in 2 or 3 lines in {language} if the
+person's health is improving or needs more care.
 In the voice summary, also tell the most important change
 compared with the old report.
 """
