@@ -1,8 +1,10 @@
 import streamlit as st
 import google.generativeai as genai
 from PIL import Image
-from gtts import gTTS
-import io
+import edge_tts
+import asyncio
+import tempfile
+import os
 
 st.set_page_config(page_title="Health Report Buddy", page_icon="🏥")
 st.title("🏥 Health Report Buddy")
@@ -16,13 +18,23 @@ language = st.sidebar.selectbox(
     ["Tamil", "English", "Hindi", "Telugu", "Malayalam"]
 )
 
-voice_codes = {
-    "Tamil": "ta",
-    "English": "en",
-    "Hindi": "hi",
-    "Telugu": "te",
-    "Malayalam": "ml",
+voices = {
+    "Tamil": "ta-IN-PallaviNeural",
+    "English": "en-IN-NeerjaNeural",
+    "Hindi": "hi-IN-SwaraNeural",
+    "Telugu": "te-IN-ShrutiNeural",
+    "Malayalam": "ml-IN-SobhanaNeural",
 }
+
+async def make_voice(text, voice_name):
+    communicate = edge_tts.Communicate(text, voice_name)
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".mp3") as f:
+        temp_path = f.name
+    await communicate.save(temp_path)
+    with open(temp_path, "rb") as audio_file:
+        audio_bytes = audio_file.read()
+    os.remove(temp_path)
+    return audio_bytes
 
 uploaded_file = st.file_uploader(
     "Upload your report image",
@@ -79,10 +91,10 @@ Do not repeat the headings in the voice summary.
                 st.markdown(explanation.strip())
 
                 st.subheader("🔊 Listen to the summary")
-                tts = gTTS(text=voice_text.strip(), lang=voice_codes[language])
-                audio_buffer = io.BytesIO()
-                tts.write_to_fp(audio_buffer)
-                st.audio(audio_buffer.getvalue(), format="audio/mp3")
+                audio_bytes = asyncio.run(
+                    make_voice(voice_text.strip(), voices[language])
+                )
+                st.audio(audio_bytes, format="audio/mp3")
 
             except Exception as e:
                 st.error(f"Something went wrong: {e}")
