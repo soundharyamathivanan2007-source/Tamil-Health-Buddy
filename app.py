@@ -20,8 +20,10 @@ texts = {
     "Tamil": {
         "title": "🏥 உடல்நல அறிக்கை நண்பன்",
         "subtitle": "உங்கள் மருத்துவ அறிக்கையை பதிவேற்றுங்கள், உங்கள் மொழியில் எளிய விளக்கம் கிடைக்கும்.",
-        "upload": "உங்கள் அறிக்கை படத்தை பதிவேற்றுங்கள்",
-        "caption": "நீங்கள் பதிவேற்றிய அறிக்கை",
+        "upload": "உங்கள் புதிய அறிக்கை படத்தை பதிவேற்றுங்கள்",
+        "old_upload": "பழைய அறிக்கை இருந்தால் பதிவேற்றுங்கள் (கட்டாயம் இல்லை)",
+        "caption": "நீங்கள் பதிவேற்றிய புதிய அறிக்கை",
+        "old_caption": "நீங்கள் பதிவேற்றிய பழைய அறிக்கை",
         "explain": "அறிக்கையை விளக்கு",
         "reading": "உங்கள் அறிக்கையைப் படிக்கிறேன்... கொஞ்சம் காத்திருங்கள்",
         "listen": "🔊 சுருக்கத்தைக் கேளுங்கள்",
@@ -38,8 +40,10 @@ texts = {
     "English": {
         "title": "🏥 Health Report Buddy",
         "subtitle": "Upload your medical report and get a simple explanation in your language.",
-        "upload": "Upload your report image",
-        "caption": "Your uploaded report",
+        "upload": "Upload your new report image",
+        "old_upload": "Upload your old report if you have one (optional)",
+        "caption": "Your uploaded new report",
+        "old_caption": "Your uploaded old report",
         "explain": "Explain Report",
         "reading": "Reading your report... please wait",
         "listen": "🔊 Listen to the summary",
@@ -56,8 +60,10 @@ texts = {
     "Hindi": {
         "title": "🏥 स्वास्थ्य रिपोर्ट दोस्त",
         "subtitle": "अपनी मेडिकल रिपोर्ट अपलोड करें और अपनी भाषा में आसान समझ पाएं।",
-        "upload": "अपनी रिपोर्ट की तस्वीर अपलोड करें",
-        "caption": "आपकी अपलोड की गई रिपोर्ट",
+        "upload": "अपनी नई रिपोर्ट की तस्वीर अपलोड करें",
+        "old_upload": "पुरानी रिपोर्ट हो तो अपलोड करें (ज़रूरी नहीं)",
+        "caption": "आपकी अपलोड की गई नई रिपोर्ट",
+        "old_caption": "आपकी अपलोड की गई पुरानी रिपोर्ट",
         "explain": "रिपोर्ट समझाओ",
         "reading": "आपकी रिपोर्ट पढ़ रहा हूँ... कृपया प्रतीक्षा करें",
         "listen": "🔊 सारांश सुनें",
@@ -74,8 +80,10 @@ texts = {
     "Telugu": {
         "title": "🏥 ఆరోగ్య నివేదిక స్నేహితుడు",
         "subtitle": "మీ వైద్య నివేదికను అప్‌లోడ్ చేయండి, మీ భాషలో సులభమైన వివరణ పొందండి.",
-        "upload": "మీ నివేదిక చిత్రాన్ని అప్‌లోడ్ చేయండి",
-        "caption": "మీరు అప్‌లోడ్ చేసిన నివేదిక",
+        "upload": "మీ కొత్త నివేదిక చిత్రాన్ని అప్‌లోడ్ చేయండి",
+        "old_upload": "పాత నివేదిక ఉంటే అప్‌లోడ్ చేయండి (తప్పనిసరి కాదు)",
+        "caption": "మీరు అప్‌లోడ్ చేసిన కొత్త నివేదిక",
+        "old_caption": "మీరు అప్‌లోడ్ చేసిన పాత నివేదిక",
         "explain": "నివేదికను వివరించు",
         "reading": "మీ నివేదికను చదువుతున్నాను... దయచేసి వేచి ఉండండి",
         "listen": "🔊 సారాంశం వినండి",
@@ -92,8 +100,10 @@ texts = {
     "Malayalam": {
         "title": "🏥 ആരോഗ്യ റിപ്പോർട്ട് സുഹൃത്ത്",
         "subtitle": "നിങ്ങളുടെ മെഡിക്കൽ റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യൂ, നിങ്ങളുടെ ഭാഷയിൽ ലളിതമായ വിശദീകരണം നേടൂ.",
-        "upload": "നിങ്ങളുടെ റിപ്പോർട്ട് ചിത്രം അപ്‌ലോഡ് ചെയ്യൂ",
-        "caption": "നിങ്ങൾ അപ്‌ലോഡ് ചെയ്ത റിപ്പോർട്ട്",
+        "upload": "നിങ്ങളുടെ പുതിയ റിപ്പോർട്ട് ചിത്രം അപ്‌ലോഡ് ചെയ്യൂ",
+        "old_upload": "പഴയ റിപ്പോർട്ട് ഉണ്ടെങ്കിൽ അപ്‌ലോഡ് ചെയ്യൂ (നിർബന്ധമില്ല)",
+        "caption": "നിങ്ങൾ അപ്‌ലോഡ് ചെയ്ത പുതിയ റിപ്പോർട്ട്",
+        "old_caption": "നിങ്ങൾ അപ്‌ലോഡ് ചെയ്ത പഴയ റിപ്പോർട്ട്",
         "explain": "റിപ്പോർട്ട് വിശദീകരിക്കൂ",
         "reading": "നിങ്ങളുടെ റിപ്പോർട്ട് വായിക്കുന്നു... ദയവായി കാത്തിരിക്കൂ",
         "listen": "🔊 സംഗ്രഹം കേൾക്കൂ",
@@ -134,20 +144,51 @@ async def make_voice(text, voice_name):
 
 uploaded_file = st.file_uploader(
     t["upload"],
-    type=["jpg", "jpeg", "png"]
+    type=["jpg", "jpeg", "png"],
+    key="new_report"
+)
+
+old_file = st.file_uploader(
+    t["old_upload"],
+    type=["jpg", "jpeg", "png"],
+    key="old_report"
 )
 
 if uploaded_file is not None:
     image = Image.open(uploaded_file)
     st.image(image, caption=t["caption"], use_container_width=True)
 
+    old_image = None
+    if old_file is not None:
+        old_image = Image.open(old_file)
+        st.image(old_image, caption=t["old_caption"], use_container_width=True)
+
     if st.button(t["explain"]):
         with st.spinner(t["reading"]):
+            if old_image is not None:
+                compare_part = """
+IMPORTANT: Two report images are given.
+The FIRST image is the NEW report. The SECOND image is the OLD report.
+Explain mainly the NEW report.
+Add one extra section after section 5, with the heading
+translated into the reply language, meaning:
+6. Compared with your old report
+In section 6, compare every value that is present in both reports.
+For each value write: test name, old value, new value, and say
+clearly if it has become better, worse, or stayed the same.
+Use a simple table if possible. At the end of section 6, say in
+2 or 3 lines if the person's health is improving or needs more care.
+In the voice summary, also tell the most important change
+compared with the old report.
+"""
+            else:
+                compare_part = ""
+
             prompt = f"""
 You are a friendly health assistant. Explain this medical report
 in very simple words, like you are talking to a family member
 who does not know medical terms.
-
+{compare_part}
 STRICT LANGUAGE RULE:
 Write your ENTIRE reply only in {language}.
 Use only the native script of {language}.
@@ -199,7 +240,10 @@ afternoon and night, the main foods to avoid, and one health tip.
 Do not repeat the headings in the voice summary.
 """
             try:
-                response = model.generate_content([prompt, image])
+                if old_image is not None:
+                    response = model.generate_content([prompt, image, old_image])
+                else:
+                    response = model.generate_content([prompt, image])
                 full_text = response.text
 
                 if "---VOICE---" in full_text:
