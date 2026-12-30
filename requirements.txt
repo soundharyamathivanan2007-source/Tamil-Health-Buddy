@@ -1,6 +1,4 @@
 streamlit
-pillow
 google-generativeai
-gTTS
-easyocr
-opencv-python-headless
+edge-tts
+Pillow
