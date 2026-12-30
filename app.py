@@ -20,8 +20,9 @@ texts = {
     "Tamil": {
         "title": "🏥 உடல்நல அறிக்கை நண்பன்",
         "subtitle": "உங்கள் மருத்துவ அறிக்கையை பதிவேற்றுங்கள், உங்கள் மொழியில் எளிய விளக்கம் கிடைக்கும்.",
+        "compare_option": "📊 பழைய அறிக்கையுடன் ஒப்பிடவா?",
         "upload": "உங்கள் புதிய அறிக்கை படத்தை பதிவேற்றுங்கள்",
-        "old_upload": "பழைய அறிக்கை இருந்தால் பதிவேற்றுங்கள் (கட்டாயம் இல்லை)",
+        "old_upload": "உங்கள் பழைய அறிக்கை படத்தை பதிவேற்றுங்கள்",
         "caption": "நீங்கள் பதிவேற்றிய புதிய அறிக்கை",
         "old_caption": "நீங்கள் பதிவேற்றிய பழைய அறிக்கை",
         "explain": "அறிக்கையை விளக்கு",
@@ -40,8 +41,9 @@ texts = {
     "English": {
         "title": "🏥 Health Report Buddy",
         "subtitle": "Upload your medical report and get a simple explanation in your language.",
+        "compare_option": "📊 Compare with old report?",
         "upload": "Upload your new report image",
-        "old_upload": "Upload your old report if you have one (optional)",
+        "old_upload": "Upload your old report image",
         "caption": "Your uploaded new report",
         "old_caption": "Your uploaded old report",
         "explain": "Explain Report",
@@ -60,8 +62,9 @@ texts = {
     "Hindi": {
         "title": "🏥 स्वास्थ्य रिपोर्ट दोस्त",
         "subtitle": "अपनी मेडिकल रिपोर्ट अपलोड करें और अपनी भाषा में आसान समझ पाएं।",
+        "compare_option": "📊 पुरानी रिपोर्ट से तुलना करें?",
         "upload": "अपनी नई रिपोर्ट की तस्वीर अपलोड करें",
-        "old_upload": "पुरानी रिपोर्ट हो तो अपलोड करें (ज़रूरी नहीं)",
+        "old_upload": "अपनी पुरानी रिपोर्ट की तस्वीर अपलोड करें",
         "caption": "आपकी अपलोड की गई नई रिपोर्ट",
         "old_caption": "आपकी अपलोड की गई पुरानी रिपोर्ट",
         "explain": "रिपोर्ट समझाओ",
@@ -80,8 +83,9 @@ texts = {
     "Telugu": {
         "title": "🏥 ఆరోగ్య నివేదిక స్నేహితుడు",
         "subtitle": "మీ వైద్య నివేదికను అప్‌లోడ్ చేయండి, మీ భాషలో సులభమైన వివరణ పొందండి.",
+        "compare_option": "📊 పాత నివేదికతో పోల్చాలా?",
         "upload": "మీ కొత్త నివేదిక చిత్రాన్ని అప్‌లోడ్ చేయండి",
-        "old_upload": "పాత నివేదిక ఉంటే అప్‌లోడ్ చేయండి (తప్పనిసరి కాదు)",
+        "old_upload": "మీ పాత నివేదిక చిత్రాన్ని అప్‌లోడ్ చేయండి",
         "caption": "మీరు అప్‌లోడ్ చేసిన కొత్త నివేదిక",
         "old_caption": "మీరు అప్‌లోడ్ చేసిన పాత నివేదిక",
         "explain": "నివేదికను వివరించు",
@@ -100,8 +104,9 @@ texts = {
     "Malayalam": {
         "title": "🏥 ആരോഗ്യ റിപ്പോർട്ട് സുഹൃത്ത്",
         "subtitle": "നിങ്ങളുടെ മെഡിക്കൽ റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യൂ, നിങ്ങളുടെ ഭാഷയിൽ ലളിതമായ വിശദീകരണം നേടൂ.",
+        "compare_option": "📊 പഴയ റിപ്പോർട്ടുമായി താരതമ്യം ചെയ്യണോ?",
         "upload": "നിങ്ങളുടെ പുതിയ റിപ്പോർട്ട് ചിത്രം അപ്‌ലോഡ് ചെയ്യൂ",
-        "old_upload": "പഴയ റിപ്പോർട്ട് ഉണ്ടെങ്കിൽ അപ്‌ലോഡ് ചെയ്യൂ (നിർബന്ധമില്ല)",
+        "old_upload": "നിങ്ങളുടെ പഴയ റിപ്പോർട്ട് ചിത്രം അപ്‌ലോഡ് ചെയ്യൂ",
         "caption": "നിങ്ങൾ അപ്‌ലോഡ് ചെയ്ത പുതിയ റിപ്പോർട്ട്",
         "old_caption": "നിങ്ങൾ അപ്‌ലോഡ് ചെയ്ത പഴയ റിപ്പോർട്ട്",
         "explain": "റിപ്പോർട്ട് വിശദീകരിക്കൂ",
@@ -120,6 +125,8 @@ texts = {
 }
 
 t = texts[language]
+
+compare = st.sidebar.checkbox(t["compare_option"])
 
 st.title(t["title"])
 st.write(t["subtitle"])
@@ -148,11 +155,13 @@ uploaded_file = st.file_uploader(
     key="new_report"
 )
 
-old_file = st.file_uploader(
-    t["old_upload"],
-    type=["jpg", "jpeg", "png"],
-    key="old_report"
-)
+old_file = None
+if compare:
+    old_file = st.file_uploader(
+        t["old_upload"],
+        type=["jpg", "jpeg", "png"],
+        key="old_report"
+    )
 
 if uploaded_file is not None:
     image = Image.open(uploaded_file)
