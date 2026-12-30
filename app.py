@@ -94,9 +94,12 @@ general information and a doctor should be consulted.
 
 After that, write exactly this separator on a new line:
 ---VOICE---
-Below the separator, write a short voice summary in {language},
-in its native script, of about 130 words, so it takes about
-1 minute to speak. Write it like you are speaking to the person.
+Below the separator, write a voice summary in {language},
+in its native script, of about 220 words, so it takes about
+2 minutes to speak. Write it like you are speaking to the person.
+In the voice summary, tell the main problem in the report,
+what is normal, the most important foods to eat in the morning,
+afternoon and night, the main foods to avoid, and one health tip.
 Do not repeat the headings in the voice summary.
 """
             try:
