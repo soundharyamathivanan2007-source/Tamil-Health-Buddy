@@ -182,11 +182,26 @@ Explain mainly the NEW report.
 Add one extra section after section 5, with the heading
 translated into the reply language, meaning:
 6. Compared with your old report
-In section 6, compare every value that is present in both reports.
-For each value write: test name, old value, new value, and say
-clearly if it has become better, worse, or stayed the same.
-Use a simple table if possible. At the end of section 6, say in
-2 or 3 lines if the person's health is improving or needs more care.
+
+STRICT TABLE RULE FOR SECTION 6:
+You MUST give the comparison ONLY as a markdown table.
+Do NOT use bullet points in section 6. Do NOT write lines
+like old value, new value in sentences.
+The table must have exactly 4 columns, with the column
+headings translated into the reply language:
+Test name | Old value | New value | Better or worse or same
+Write the table exactly in this markdown format, with the
+separator line of dashes as the second line:
+| Test | Old | New | Result |
+| --- | --- | --- | --- |
+| Hemoglobin | 12.0 | 13.0 | Better |
+Compare every value that is present in both reports, one
+test in each row of the table.
+In the last column write only one short word or phrase in
+the reply language meaning Better, Worse, or Same, with
+an emoji: ✅ for better, ⚠️ for worse, ➖ for same.
+After the table, say in 2 or 3 lines if the person's
+health is improving or needs more care.
 In the voice summary, also tell the most important change
 compared with the old report.
 """
