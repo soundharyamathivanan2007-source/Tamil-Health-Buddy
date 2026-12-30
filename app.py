@@ -64,9 +64,30 @@ in English. All headings must also be in {language}.
 Write these 5 sections, with the headings translated into {language}:
 1. What this report says
 2. What is normal and what needs attention
-3. Foods to eat
+3. Food plan for this person's health condition
 4. Foods and habits to avoid
 5. Small health tips
+
+For section 3, do not give general advice. Give a detailed food
+plan based only on the abnormal values and health condition in
+this report. For every food you suggest, say in one short line
+why it helps this condition. Suggest cheap, local, home foods
+that are easy to buy. Give the plan like this:
+- Early morning: what to drink or eat
+- Breakfast: 2 or 3 options, with quantity in simple measures
+  like 1 cup, 2 pieces, 1 handful
+- Mid-morning snack
+- Lunch: rice or millet quantity, vegetables, dal or sambar
+- Evening snack
+- Dinner: light food options
+- How much water to drink in a day
+Give vegetarian options first, then separately give egg, fish
+or chicken options if they suit this condition.
+Also give 5 fruits that are good for this condition and
+5 vegetables that are good for this condition.
+
+For section 4, name each food to avoid and say in one short
+line why it is bad for this specific condition.
 
 At the end, add one line in {language} saying this is only
 general information and a doctor should be consulted.
