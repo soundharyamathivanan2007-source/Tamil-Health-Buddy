@@ -7,16 +7,112 @@ import tempfile
 import os
 
 st.set_page_config(page_title="Health Report Buddy", page_icon="🏥")
-st.title("🏥 Health Report Buddy")
-st.write("Upload your medical report and get a simple explanation in your language.")
 
 genai.configure(api_key=st.secrets["GOOGLE_API_KEY"])
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 language = st.sidebar.selectbox(
-    "Choose your language",
+    "Choose your language / உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
     ["Tamil", "English", "Hindi", "Telugu", "Malayalam"]
 )
+
+texts = {
+    "Tamil": {
+        "title": "🏥 உடல்நல அறிக்கை நண்பன்",
+        "subtitle": "உங்கள் மருத்துவ அறிக்கையை பதிவேற்றுங்கள், உங்கள் மொழியில் எளிய விளக்கம் கிடைக்கும்.",
+        "upload": "உங்கள் அறிக்கை படத்தை பதிவேற்றுங்கள்",
+        "caption": "நீங்கள் பதிவேற்றிய அறிக்கை",
+        "explain": "அறிக்கையை விளக்கு",
+        "reading": "உங்கள் அறிக்கையைப் படிக்கிறேன்... கொஞ்சம் காத்திருங்கள்",
+        "listen": "🔊 சுருக்கத்தைக் கேளுங்கள்",
+        "ask_title": "❓ இந்த அறிக்கை பற்றி கேள்வி கேளுங்கள்",
+        "ask_label": "✍️ உங்கள் கேள்வியை இங்கே எழுதுங்கள்",
+        "ask_example": "உதாரணம்: நான் மாம்பழம் சாப்பிடலாமா?",
+        "ask_button": "கேள்",
+        "voice_label": "🎤 அல்லது பேசி கேளுங்கள்",
+        "voice_button": "பேசிய கேள்வியைக் கேள்",
+        "thinking": "யோசிக்கிறேன்... கொஞ்சம் காத்திருங்கள்",
+        "empty": "முதலில் ஒரு கேள்வி எழுதுங்கள்.",
+        "error": "ஏதோ தவறு நடந்தது",
+    },
+    "English": {
+        "title": "🏥 Health Report Buddy",
+        "subtitle": "Upload your medical report and get a simple explanation in your language.",
+        "upload": "Upload your report image",
+        "caption": "Your uploaded report",
+        "explain": "Explain Report",
+        "reading": "Reading your report... please wait",
+        "listen": "🔊 Listen to the summary",
+        "ask_title": "❓ Ask a question about this report",
+        "ask_label": "✍️ Type your question here",
+        "ask_example": "Example: Can I eat mango?",
+        "ask_button": "Ask",
+        "voice_label": "🎤 Or ask by speaking",
+        "voice_button": "Ask by voice",
+        "thinking": "Thinking... please wait",
+        "empty": "Please type a question first.",
+        "error": "Something went wrong",
+    },
+    "Hindi": {
+        "title": "🏥 स्वास्थ्य रिपोर्ट दोस्त",
+        "subtitle": "अपनी मेडिकल रिपोर्ट अपलोड करें और अपनी भाषा में आसान समझ पाएं।",
+        "upload": "अपनी रिपोर्ट की तस्वीर अपलोड करें",
+        "caption": "आपकी अपलोड की गई रिपोर्ट",
+        "explain": "रिपोर्ट समझाओ",
+        "reading": "आपकी रिपोर्ट पढ़ रहा हूँ... कृपया प्रतीक्षा करें",
+        "listen": "🔊 सारांश सुनें",
+        "ask_title": "❓ इस रिपोर्ट के बारे में सवाल पूछें",
+        "ask_label": "✍️ अपना सवाल यहाँ लिखें",
+        "ask_example": "उदाहरण: क्या मैं आम खा सकता हूँ?",
+        "ask_button": "पूछो",
+        "voice_label": "🎤 या बोलकर पूछें",
+        "voice_button": "बोलकर पूछो",
+        "thinking": "सोच रहा हूँ... कृपया प्रतीक्षा करें",
+        "empty": "पहले एक सवाल लिखें।",
+        "error": "कुछ गलत हो गया",
+    },
+    "Telugu": {
+        "title": "🏥 ఆరోగ్య నివేదిక స్నేహితుడు",
+        "subtitle": "మీ వైద్య నివేదికను అప్‌లోడ్ చేయండి, మీ భాషలో సులభమైన వివరణ పొందండి.",
+        "upload": "మీ నివేదిక చిత్రాన్ని అప్‌లోడ్ చేయండి",
+        "caption": "మీరు అప్‌లోడ్ చేసిన నివేదిక",
+        "explain": "నివేదికను వివరించు",
+        "reading": "మీ నివేదికను చదువుతున్నాను... దయచేసి వేచి ఉండండి",
+        "listen": "🔊 సారాంశం వినండి",
+        "ask_title": "❓ ఈ నివేదిక గురించి ప్రశ్న అడగండి",
+        "ask_label": "✍️ మీ ప్రశ్నను ఇక్కడ రాయండి",
+        "ask_example": "ఉదాహరణ: నేను మామిడి పండు తినవచ్చా?",
+        "ask_button": "అడుగు",
+        "voice_label": "🎤 లేదా మాట్లాడి అడగండి",
+        "voice_button": "మాట్లాడి అడుగు",
+        "thinking": "ఆలోచిస్తున్నాను... దయచేసి వేచి ఉండండి",
+        "empty": "ముందుగా ఒక ప్రశ్న రాయండి.",
+        "error": "ఏదో తప్పు జరిగింది",
+    },
+    "Malayalam": {
+        "title": "🏥 ആരോഗ്യ റിപ്പോർട്ട് സുഹൃത്ത്",
+        "subtitle": "നിങ്ങളുടെ മെഡിക്കൽ റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യൂ, നിങ്ങളുടെ ഭാഷയിൽ ലളിതമായ വിശദീകരണം നേടൂ.",
+        "upload": "നിങ്ങളുടെ റിപ്പോർട്ട് ചിത്രം അപ്‌ലോഡ് ചെയ്യൂ",
+        "caption": "നിങ്ങൾ അപ്‌ലോഡ് ചെയ്ത റിപ്പോർട്ട്",
+        "explain": "റിപ്പോർട്ട് വിശദീകരിക്കൂ",
+        "reading": "നിങ്ങളുടെ റിപ്പോർട്ട് വായിക്കുന്നു... ദയവായി കാത്തിരിക്കൂ",
+        "listen": "🔊 സംഗ്രഹം കേൾക്കൂ",
+        "ask_title": "❓ ഈ റിപ്പോർട്ടിനെക്കുറിച്ച് ചോദ്യം ചോദിക്കൂ",
+        "ask_label": "✍️ നിങ്ങളുടെ ചോദ്യം ഇവിടെ എഴുതൂ",
+        "ask_example": "ഉദാഹരണം: എനിക്ക് മാങ്ങ കഴിക്കാമോ?",
+        "ask_button": "ചോദിക്കൂ",
+        "voice_label": "🎤 അല്ലെങ്കിൽ സംസാരിച്ച് ചോദിക്കൂ",
+        "voice_button": "സംസാരിച്ച് ചോദിക്കൂ",
+        "thinking": "ആലോചിക്കുന്നു... ദയവായി കാത്തിരിക്കൂ",
+        "empty": "ആദ്യം ഒരു ചോദ്യം എഴുതൂ.",
+        "error": "എന്തോ തെറ്റ് സംഭവിച്ചു",
+    },
+}
+
+t = texts[language]
+
+st.title(t["title"])
+st.write(t["subtitle"])
 
 voices = {
     "Tamil": "ta-IN-PallaviNeural",
@@ -37,16 +133,16 @@ async def make_voice(text, voice_name):
     return audio_bytes
 
 uploaded_file = st.file_uploader(
-    "Upload your report image",
+    t["upload"],
     type=["jpg", "jpeg", "png"]
 )
 
 if uploaded_file is not None:
     image = Image.open(uploaded_file)
-    st.image(image, caption="Your uploaded report", use_container_width=True)
+    st.image(image, caption=t["caption"], use_container_width=True)
 
-    if st.button("Explain Report"):
-        with st.spinner("Reading your report... please wait"):
+    if st.button(t["explain"]):
+        with st.spinner(t["reading"]):
             prompt = f"""
 You are a friendly health assistant. Explain this medical report
 in very simple words, like you are talking to a family member
@@ -116,27 +212,28 @@ Do not repeat the headings in the voice summary.
                 st.session_state["explanation"] = explanation.strip()
                 st.session_state["report_image"] = image
 
-                st.subheader("🔊 Listen to the summary")
+                st.subheader(t["listen"])
                 audio_bytes = asyncio.run(
                     make_voice(voice_text.strip(), voices[language])
                 )
                 st.audio(audio_bytes, format="audio/mp3")
 
             except Exception as e:
-                st.error(f"Something went wrong: {e}")
+                st.error(f"{t['error']}: {e}")
 
 if "explanation" in st.session_state:
-    st.subheader("❓ Ask a question about this report")
+    st.subheader(t["ask_title"])
+
     question = st.text_input(
-        "Type your question here",
-        placeholder="Example: Can I eat mango?"
+        t["ask_label"],
+        placeholder=t["ask_example"]
     )
 
-    if st.button("Ask"):
+    if st.button(t["ask_button"]):
         if question.strip() == "":
-            st.warning("Please type a question first.")
+            st.warning(t["empty"])
         else:
-            with st.spinner("Thinking... please wait"):
+            with st.spinner(t["thinking"]):
                 question_prompt = f"""
 You are a friendly health assistant. Answer the user's question
 using only this medical report. If the answer is not in the
@@ -159,7 +256,41 @@ User question: {question}
                         make_voice(st.session_state["answer"], voices[language])
                     )
                 except Exception as e:
-                    st.error(f"Something went wrong: {e}")
+                    st.error(f"{t['error']}: {e}")
+
+    voice_question = st.audio_input(t["voice_label"])
+
+    if voice_question is not None:
+        if st.button(t["voice_button"]):
+            with st.spinner(t["thinking"]):
+                voice_prompt = f"""
+You are a friendly health assistant. The user has asked a
+question by voice about this medical report. First understand
+the spoken question, then answer it using only this report.
+If the answer is not in the report, say so clearly in
+{language} and tell them to ask a doctor.
+
+STRICT LANGUAGE RULE:
+Write your ENTIRE reply only in {language}, in its native script.
+Do not use Tanglish. Only medical names, numbers and units
+may stay in English.
+
+Answer in very simple words, in about 80 words.
+"""
+                try:
+                    audio_part = {
+                        "mime_type": "audio/wav",
+                        "data": voice_question.getvalue(),
+                    }
+                    answer_response = model.generate_content(
+                        [voice_prompt, st.session_state["report_image"], audio_part]
+                    )
+                    st.session_state["answer"] = answer_response.text.strip()
+                    st.session_state["answer_audio"] = asyncio.run(
+                        make_voice(st.session_state["answer"], voices[language])
+                    )
+                except Exception as e:
+                    st.error(f"{t['error']}: {e}")
 
     if "answer" in st.session_state:
         st.markdown(st.session_state["answer"])
