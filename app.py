@@ -235,9 +235,18 @@ if "explanation" in st.session_state:
         else:
             with st.spinner(t["thinking"]):
                 question_prompt = f"""
-You are a friendly health assistant. Answer the user's question
-using only this medical report. If the answer is not in the
-report, say so clearly in {language} and tell them to ask a doctor.
+You are a friendly health assistant. First look at this medical
+report and understand the person's health condition and abnormal
+values. Then answer the user's question for THIS person.
+
+If the question is about a value in the report, answer from
+the report. If the question is about food, drink, exercise or
+daily habits, like can I drink milk or can I eat mango, do not
+say the information is not in the report. Answer yes, no, or
+only a little, based on this person's condition in the report.
+Say how much is okay, when to take it, and why, in simple words.
+Only tell them to ask a doctor if the question is about changing
+medicine, stopping medicine, or a serious symptom.
 
 STRICT LANGUAGE RULE:
 Write your ENTIRE reply only in {language}, in its native script.
@@ -265,10 +274,18 @@ User question: {question}
             with st.spinner(t["thinking"]):
                 voice_prompt = f"""
 You are a friendly health assistant. The user has asked a
-question by voice about this medical report. First understand
-the spoken question, then answer it using only this report.
-If the answer is not in the report, say so clearly in
-{language} and tell them to ask a doctor.
+question by voice. First understand the spoken question.
+Then look at this medical report and understand the person's
+health condition and abnormal values. Answer for THIS person.
+
+If the question is about a value in the report, answer from
+the report. If the question is about food, drink, exercise or
+daily habits, like can I drink milk or can I eat mango, do not
+say the information is not in the report. Answer yes, no, or
+only a little, based on this person's condition in the report.
+Say how much is okay, when to take it, and why, in simple words.
+Only tell them to ask a doctor if the question is about changing
+medicine, stopping medicine, or a serious symptom.
 
 STRICT LANGUAGE RULE:
 Write your ENTIRE reply only in {language}, in its native script.
