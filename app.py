@@ -113,6 +113,8 @@ Do not repeat the headings in the voice summary.
                     voice_text = full_text
 
                 st.markdown(explanation.strip())
+                st.session_state["explanation"] = explanation.strip()
+                st.session_state["report_image"] = image
 
                 st.subheader("🔊 Listen to the summary")
                 audio_bytes = asyncio.run(
@@ -122,3 +124,43 @@ Do not repeat the headings in the voice summary.
 
             except Exception as e:
                 st.error(f"Something went wrong: {e}")
+
+if "explanation" in st.session_state:
+    st.subheader("❓ Ask a question about this report")
+    question = st.text_input(
+        "Type your question here",
+        placeholder="Example: Can I eat mango?"
+    )
+
+    if st.button("Ask"):
+        if question.strip() == "":
+            st.warning("Please type a question first.")
+        else:
+            with st.spinner("Thinking... please wait"):
+                question_prompt = f"""
+You are a friendly health assistant. Answer the user's question
+using only this medical report. If the answer is not in the
+report, say so clearly in {language} and tell them to ask a doctor.
+
+STRICT LANGUAGE RULE:
+Write your ENTIRE reply only in {language}, in its native script.
+Do not use Tanglish. Only medical names, numbers and units
+may stay in English.
+
+Answer in very simple words, in about 80 words.
+User question: {question}
+"""
+                try:
+                    answer_response = model.generate_content(
+                        [question_prompt, st.session_state["report_image"]]
+                    )
+                    st.session_state["answer"] = answer_response.text.strip()
+                    st.session_state["answer_audio"] = asyncio.run(
+                        make_voice(st.session_state["answer"], voices[language])
+                    )
+                except Exception as e:
+                    st.error(f"Something went wrong: {e}")
+
+    if "answer" in st.session_state:
+        st.markdown(st.session_state["answer"])
+        st.audio(st.session_state["answer_audio"], format="audio/mp3")
