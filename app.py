@@ -7,7 +7,7 @@ import asyncio
 # 1. Page setup
 st.set_page_config(page_title="Tamil Health Buddy", page_icon="🩺")
 genai.configure(api_key=st.secrets["GOOGLE_API_KEY"])
-model = genai.GenerativeModel("gemini-1.5-flash")
+model = genai.GenerativeModel("gemini-2.5-flash")
 
 # 2. Language select
 language = st.sidebar.selectbox(
