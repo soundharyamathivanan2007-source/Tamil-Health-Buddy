@@ -1,125 +1,98 @@
 import streamlit as st
-import easyocr
-import numpy as np
 from PIL import Image
 import google.generativeai as genai
-from gtts import gTTS
+import edge_tts
+import asyncio
 
-import os
+# 1. Page setup
+st.set_page_config(page_title="Tamil Health Buddy", page_icon="🩺")
+genai.configure(api_key=st.secrets["GOOGLE_API_KEY"])
+model = genai.GenerativeModel("gemini-1.5-flash")
 
-#====1.page config====
-st.set_page_config(
-    page_title="Tamil Health Buddy",
-    page_icon="🩺",
-    layout="centered"
+# 2. Language select
+language = st.sidebar.selectbox(
+    "Choose Language / Mozhi",
+    ["Tamil", "English", "Hindi", "Telugu", "Malayalam"]
 )
 
-#====GEMINI API KEY-SAFE CONFIG====
-try:
-    api_key=st.secrets["GEMINI_API_KEY"]
-    genai.configure(api_key=api_key)
-except KeyError:
-    st.error("GEMINI_API_KEY not found. please add it in streamlit cloud secrets.")
-    st.stop()
-except Exception as e:
-    st.error(f"API Key error:{e}")
-    st.stop()
-
-#ocr
-@st.cache_resource
-def load_ocr():
-    return easyocr.Reader(['en'],gpu=False,quantize=False,model_storage_directory='./models')
-
-reader=load_ocr()
-
-
-#====2.BIG BUTTON CSS- MELA POTTALEY POTHUM====
-st.markdown("""
-<style>
-.stButton>button{
-  width:100%;
-  height:60px;
-  font-size:20px;
-  border-radius:15px;
-  background-color:#FF4B4B;
-  color:white;
+# Language wise voice
+voices = {
+    "Tamil": "ta-IN-PallaviNeural",
+    "English": "en-IN-NeerjaNeural",
+    "Hindi": "hi-IN-SwaraNeural",
+    "Telugu": "te-IN-ShrutiNeural",
+    "Malayalam": "ml-IN-SobhanaNeural"
 }
-</style>
-""",unsafe_allow_html=True)
 
-#===3.title===
-st.title("Tamil Health Buddy")
-st.caption("Upload your blood report and listen to the explanation in tamil")
+# 1.25 speed la voice create panra function
+async def make_voice(text, voice):
+    communicate = edge_tts.Communicate(text, voice, rate="+25%")
+    audio_bytes = b""
+    async for chunk in communicate.stream():
+        if chunk["type"] == "audio":
+            audio_bytes += chunk["data"]
+    return audio_bytes
 
-#1.Gemini API Key setup-https://aistudio.google.com/app/apikey la vaangunathu
-genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
+# 3. Title
+if language == "Tamil":
+    st.title("🩺 Tamil Health Buddy")
+    st.caption("Blood report ah upload pannu, Tamil la puriyura mari sollum")
+elif language == "Hindi":
+    st.title("🩺 Swasthya Mitra")
+    st.caption("Report upload karo, asaan bhasha mein samjho")
+else:
+    st.title("🩺 Health Buddy")
+    st.caption("Upload your blood report, get a simple explanation")
 
-#safety settings
-safety_settings=[
-    {"category":"HARM_CATEGORY_HARASSMENT","threshold":"BLOCK_NONE"},
-    {"category":"HARM_CATEGORY_HATE SPEECH","threshold":"BLOCK_NONE"},
-    {"category":"HARM_CATEGORY_SEXUALLY_EXPLICIT","threshold":"BLOCK_NONE"},
-    {"category":"HARM_CATEGORY_DANGEROUS_CONTENT","threshold":"BLOCK_NONE"},
-]
-model=genai.GenerativeModel('gemini-2.5-flash')
+# 4. Report upload
+uploaded = st.file_uploader("Upload Report Photo", type=["jpg", "jpeg", "png"])
 
-st.title("Tamil Medical Report Explainer")
-st.write("please upload your blood report. I will explain it in simple tamil.")
+if uploaded:
+    image = Image.open(uploaded)
+    st.image(image, caption="Your Report", use_container_width=True)
 
-uploaded_file=st.file_uploader("Upload Report",type=["png","jpg","jpeg","pdf"])
+    if st.button("Explain Report"):
+        with st.spinner("Report paakuren... konjam wait pannu"):
+            prompt = f"""
+            You are a friendly health assistant.
+            Read this medical report and explain it in simple {language} language.
+            Use easy everyday words.
 
-if uploaded_file:
-    img=Image.open(uploaded_file)
-    st.image(img,caption="your uploaded report",width=300)
+            Give your answer in these 5 parts only:
+            1. Report Summary
+            2. Sapdalam / Foods to Eat
+            3. Avoid Pannanum / Foods to Avoid or Reduce
+            4. One Day Diet Chart - Morning, Afternoon, Evening, Night
+            5. Small Health Tips - 3 simple tips
 
-    #2.OCR-Extracting text your images
-    with st.spinner('Reading report...'):
-        result=reader.readtext(np.array(img))
-        extracted_text=" ".join([res[1] for res in result])
+            Last line: "Idhu general information dhan, doctor advice ku badhil illa."
+            Translate that line into {language}.
+            Do not give medicine names.
+            """
 
-    if extracted_text.strip():
-        st.subheader("Extracted text from report:")
-        st.text(extracted_text[:500]+"...")
+            response = model.generate_content([prompt, image])
+            explanation = response.text
 
-        #3.sending to AI to explain in tamil
-        prompt=f"""
-you are a helpful medical assistant.Read this blood report text and explain it in simple tamil that normal people can understand.
-Rules:
-1.Translate medical terms to tamil.example:hemoglobin=Ratha sogai.
-2.Tell what is normal range,what is low/high.
-3.Tell if it is concerning,but also tell what to do for better health.
-4.Finally must add:"This is not a doctor's advice, please consult a doctor for actual advice".
+            st.success("Report Explanation")
+            st.write(explanation)
 
-Report Text:
-{extracted_text}
-"""
-        with st.spinner('AI Doctor is Explaining in Tamil...'):
-            response=model.generate_content(prompt)
-            report_text=response.text
-            st.markdown(report_text)
-            
-        
-            st.markdown("### Listen to Audio")
-            if st.button("Generate Audio Report"):
-                with st.spinner("Generating Google Tamil Voice....Please wait 15 sec"):
+            # 5. Voice ku mattum 1 minute summary
+            voice_prompt = f"""
+            Indha explanation ah {language} language la romba simple ah summary pannu.
+            Maximum 120 words mattum dhan irukanum. Adhuku mela poda koodadhu.
+            Main point, sapdalam, avoid pannanum, indha 3 mattum sollu.
+            Pesura mari natural ah ezhudhu, heading, number, symbol ellam poda koodadhu.
 
-                    try:
-                         from gtts import gTTS
+            Explanation:
+            {explanation}
+            """
+            voice_text = model.generate_content(voice_prompt).text
 
-                         clean_text=report_text.replace('*','').replace('#','').replace('**','')
+            st.info("🔊 1 Minute Voice Summary")
+            st.write(voice_text)
 
-                         tts=gTTS(text=clean_text,lang='ta',slow=False)
-                         audio_file='report_audio.mp3'
-                         tts.save(audio_file)
-
-                         st.audio(audio_file,format='audio/mp3')
-                         st.success("Ready! Click the play Button to listen in tamil.")
-
-                        
-                    except Exception as e:
-                         st.error(f"audio Error:{e}")
-                         st.info("Please check your internet connection.gTTS requires internet.")
-    else:
-        st.error("Could not read text from the image.please upload a clear photo.")
-
-          
+            try:
+                audio = asyncio.run(make_voice(voice_text, voices[language]))
+                st.audio(audio, format="audio/mp3")
+            except Exception as e:
+                st.info("Audio vara mudiyala, text ah padichuko")
